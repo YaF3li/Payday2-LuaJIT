@@ -61,13 +61,10 @@ function InfamyTreeItem:setup_content_panel()
 	local current_rank = managers.experience:current_rank()
 	local required_rank = self.data.rank_requirement
 	local infamy_owned = managers.infamy:owned(self.data.tier_id)
+	local not_infamy_owned = not infamy_owned
 
-	do
-		local not_infamy_owned = not infamy_owned
-
-		self.locked = not_infamy_owned and current_rank < required_rank
-		self.can_unlock = not_infamy_owned and required_rank <= current_rank
-	end
+	self.locked = not_infamy_owned and current_rank < required_rank
+	self.can_unlock = not_infamy_owned and required_rank <= current_rank
 
 	if self.locked and not self.can_unlock or not self.locked and self.can_unlock then
 		self.name_id = "menu_infamy_box_title"
